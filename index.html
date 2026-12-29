@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BANCO BANAMEX · Transferencia en curso</title>
+<style>
+  /* ========== RESET ========== */
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #1a2b4a;
+    --red: #c8102e;
+    --red-bright: #e63946;
+    --red-soft: #ff6b7a;
+    --white: #ffffff;
+    --white-soft: #f7f9fc;
+    --gray-text: #6b7f9e;
+    --gray-line: #e3e8f0;
+    --shadow-sm: 0 4px 14px rgba(10, 22, 40, 0.06);
+    --shadow-md: 0 12px 32px rgba(10, 22, 40, 0.10);
+    --shadow-lg: 0 24px 60px rgba(10, 22, 40, 0.14);
+    --radius: 22px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: var(--white-soft);
+    color: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 1rem 3rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ========== TÍTULO GIGANTE ========== */
+  .brand-header {
+    width: 100%;
+    max-width: 980px;
+    margin: 2rem auto 1.5rem;
+    text-align: center;
+    animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .brand-header .logo-circle {
+    width: 74px;
+    height: 74px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--red) 0%, #8e0a1e 100%);
+    display: inline-grid;
+    place-items: center;
+    box-shadow: 0 12px 28px rgba(200, 16, 46, 0.35);
+    margin-bottom: 1rem;
+  }
+
+  .brand-header .logo-circle svg {
+    width: 38px;
+    height: 38px;
+    stroke: #fff;
+    stroke-width: 2;
+    fill: none;
+  }
+
+  .brand-header h1 {
+    font-size: clamp(2.2rem, 7vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+  }
+
+  .brand-header h1 .red {
+    color: var(--red);
+  }
+
+  .brand-header .subtitle {
+    font-size: 0.82rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray-text);
+    font-weight: 600;
+  }
+
+  /* ========== CONTENEDOR PRINCIPAL ========== */
+  .wrapper {
+    width: 100%;
+    max-width: 980px;
+    display: grid;
+    gap: 1.4rem;
+    animation: fadeUp 0.9s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========== TARJETA HERO ========== */
+  .hero-card {
+    background: linear-gradient(135deg, var(--navy) 0%, #12203a 100%);
+    border-radius: var(--radius);
+    padding: 2.2rem 2.4rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    color: #fff;
+  }
+
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    right: -15%;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(200, 16, 46, 0.28) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-card::after {
+    content: "";
+    position: absolute;
+    bottom: -45%;
+    left: -10%;
+    width: 340px;
+    height: 340px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    position: relative;
+    z-index: 1;
+    flex-wrap: wrap;
+  }
+
+  .hero-label {
+    font-size: 0.72rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #9aafc7;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-label svg {
+    width: 15px;
+    height: 15px;
+    stroke: var(--red-soft);
+    stroke-width: 2;
+    fill: none;
+  }
+
+  .hero-amount {
+    font-size: clamp(2.4rem, 7vw, 3.8rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: #fff;
+    margin-bottom: 0.6rem;
+  }
+
+  .hero-amount .currency {
+    color: var(--red-soft);
+    font-weight: 700;
+    font-size: 0.6em;
+    vertical-align: middle;
+    margin-left: 0.25em;
+  }
+
+  .hero-sub {
+    font-size: 0.9rem;
+    color: #9aafc7;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-sub svg {
+    width: 16px;
+    height: 16px;
+    stroke: #9aafc7;
+    stroke-width: 1.8;
+    fill: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: rgba(200, 16, 46, 0.18);
+    border: 1px solid rgba(230, 57, 70, 0.45);
+    color: var(--red-soft);
+    padding: 0.65rem 1.2rem;
+    border-radius: 40px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    animation: pulseBadge 2.2s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+  }
+
+  @keyframes pulseBadge {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.45); }
+    50%      { box-shadow: 0 0 0 10px rgba(230, 57, 70, 0); }
+  }
+
+  .hero-badge .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--red-bright);
+    animation: blinkDot 1.4s ease-in-out infinite;
+  }
+
+  @keyframes blinkDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.35; transform: scale(0.75); }
+  }
+
+  /* ========== TARJETA DE DATOS ========== */
+  .info-card {
+    background: #fff;
+    border: 1px solid var(--gray-line);
+    border-radius: var(--radius);
+    padding: 2rem 2.2rem;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .info-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--red) 0%, var(--red-bright) 50%, transparent 100%);
+  }
+
+  .card-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+  }
+
+  .card-title svg {
+    width: 17px;
+    height: 17px;
+    stroke: var(--red);
+    stroke-width: 2;
+    fill: none;
+  }
+
+  .data-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+  }
+
+  .data-item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem 1.15rem;
+    background: var(--white-soft);
+    border: 1px solid var(--gray-line);
+    border-radius: 16px;
+    transition: all 0.25s ease;
+    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .data-item:nth-child(1) { animation-delay: 0.10s; }
+  .data-item:nth-child(2) { animation-delay: 0.15s; }
+  .data-item:nth-child(3) { animation-delay: 0.20s; }
+  .data-item:nth-child(4) { animation-delay: 0.25s; }
+  .data-item:nth-child(5) { animation-delay: 0.30s; }
+  .data-item:nth-child(6) { animation-delay: 0.35s; }
+  .data-item:nth-child(7) { animation-delay: 0.40s; }
+
+  .data-item:hover {
+    background: #fff;
+    border-color: rgba(200, 16, 46, 0.35);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .data-item .icon-wrap {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(200, 16, 46, 0.08);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(200, 16, 46, 0.15);
+  }
+
+  .data-item .icon-wrap svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--red);
+    stroke-width: 1.9;
+    fill: none;
+  }
+
+  .data-item .meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .data-item .meta .k {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--gray-text);
+    font-weight: 600;
+  }
+
+  .data-item .meta .v {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  .data-item .meta .v.red {
+    color: var(--red);
+  }
+
+  .data-item .meta .v.mono {
+    font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+    letter-spacing: 1px;
+    font-size: 1.02rem;
+  }
+
+  /* ========== BARRA DE PROGRESO ========== */
+  .progress-card {
+    background: #fff;
+    border: 1px solid var(--gray-line);
+    border-radius: var(--radius);
+    padding: 2rem 2.2rem;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.3rem;
+    flex-wrap: wrap;
+  }
+
+  .progress-top .title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    color: var(--navy);
+  }
+
+  .progress-top .title svg {
+    width: 17px;
+    height: 17px;
+    stroke: var(--red);
+    stroke-width: 2;
+    fill: none;
+  }
+
+  .progress-top .percent {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--red);
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .progress-top .percent small {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--gray-text);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .progress-track {
+    height: 16px;
+    background: #eef2f8;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 2px 6px rgba(10, 22, 40, 0.08);
+    border: 1px solid var(--gray-line);
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #8e0a1e 0%, var(--red) 40%, var(--red-bright) 70%, #ff8a95 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.8s linear infinite, fillUp 3.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    box-shadow: 0 0 18px rgba(230, 57, 70, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    position: relative;
+  }
+
+  .progress-fill::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s linear infinite;
+    border-radius: 20px;
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  @keyframes fillUp {
+    0%   { width: 0%; }
+    20%  { width: 22%; }
+    45%  { width: 48%; }
+    70%  { width: 72%; }
+    100% { width: 88%; }
+  }
+
+  .progress-track .marker {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: rgba(10, 22, 40, 0.10);
+  }
+  .progress-track .marker.m1 { left: 25%; }
+  .progress-track .marker.m2 { left: 50%; }
+  .progress-track .marker.m3 { left: 75%; }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+    font-size: 0.72rem;
+    color: var(--gray-text);
+    letter-spacing: 0.4px;
+    font-weight: 500;
+  }
+
+  /* ========== RESUMEN DE PAGOS ========== */
+  .payment-summary {
+    background: #fff;
+    border: 1px solid var(--gray-line);
+    border-radius: var(--radius);
+    padding: 2rem 2.2rem;
+    box-shadow: var(--shadow-md);
+    animation: fadeUp 0.7s 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .payment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-top: 1.4rem;
+  }
+
+  .payment-box {
+    border-radius: 18px;
+    padding: 1.5rem 1.6rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease;
+  }
+
+  .payment-box:hover {
+    transform: translateY(-3px);
+  }
+
+  .payment-box.paid {
+    background: linear-gradient(135deg, rgba(26, 127, 55, 0.08) 0%, rgba(26, 127, 55, 0.02) 100%);
+    border: 1.5px solid rgba(26, 127, 55, 0.35);
+  }
+
+  .payment-box.pending {
+    background: linear-gradient(135deg, rgba(200, 16, 46, 0.08) 0%, rgba(200, 16, 46, 0.02) 100%);
+    border: 1.5px solid rgba(200, 16, 46, 0.35);
+  }
+
+  .payment-box .box-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 1rem;
+  }
+
+  .payment-box.paid .box-head {
+    color: #1a7f37;
+  }
+
+  .payment-box.pending .box-head {
+    color: var(--red);
+  }
+
+  .payment-box .box-head svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+  }
+
+  .payment-box .box-amount {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+
+  .payment-box.paid .box-amount {
+    color: #1a7f37;
+  }
+
+  .payment-box.pending .box-amount {
+    color: var(--red);
+  }
+
+  .payment-box .box-amount small {
+    font-size: 0.55em;
+    font-weight: 700;
+    margin-left: 0.2em;
+    opacity: 0.85;
+  }
+
+  .payment-box .box-desc {
+    font-size: 0.85rem;
+    color: var(--gray-text);
+    line-height: 1.55;
+  }
+
+  .payment-box .box-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.85rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.4rem 0.85rem;
+    border-radius: 30px;
+  }
+
+  .payment-box.paid .box-badge {
+    background: rgba(26, 127, 55, 0.14);
+    color: #1a7f37;
+  }
+
+  .payment-box.pending .box-badge {
+    background: rgba(200, 16, 46, 0.14);
+    color: var(--red);
+  }
+
+  .payment-box .box-badge svg {
+    width: 13px;
+    height: 13px;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    fill: none;
+  }
+
+  /* ========== ALERTA ========== */
+  .alert {
+    background: linear-gradient(135deg, rgba(200, 16, 46, 0.07) 0%, rgba(200, 16, 46, 0.02) 100%);
+    border: 1px solid rgba(200, 16, 46, 0.25);
+    border-left: 5px solid var(--red);
+    border-radius: 18px;
+    padding: 1.5rem 1.7rem;
+    display: flex;
+    gap: 1.1rem;
+    align-items: flex-start;
+    box-shadow: var(--shadow-sm);
+    animation: fadeUp 0.7s 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .alert .icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: rgba(200, 16, 46, 0.12);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(200, 16, 46, 0.25);
+  }
+
+  .alert .icon svg {
+    width: 23px;
+    height: 23px;
+    stroke: var(--red);
+    stroke-width: 2;
+    fill: none;
+  }
+
+  .alert .text {
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: var(--navy);
+  }
+
+  .alert .text strong {
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  .alert .text .hl {
+    color: var(--red);
+    font-weight: 700;
+    background: rgba(200, 16, 46, 0.10);
+    padding: 0.12rem 0.5rem;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  /* ========== FOOTER ========== */
+  .footer {
+    width: 100%;
+    max-width: 980px;
+    margin: 2rem auto 0;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-top: 1px solid var(--gray-line);
+    font-size: 0.75rem;
+    color: var(--gray-text);
+    animation: fadeUp 0.7s 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .footer .legal {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .footer .legal svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--gray-text);
+    stroke-width: 1.6;
+    fill: none;
+  }
+
+  .footer .credit {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+  }
+
+  .footer .credit .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 8px rgba(200, 16, 46, 0.6);
+    animation: blinkDot 2s infinite;
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 820px) {
+    .data-grid {
+      grid-template-columns: 1fr;
+    }
+    .payment-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero-card, .info-card, .progress-card, .payment-summary {
+      padding: 1.5rem 1.3rem;
+    }
+    .hero-top {
+      flex-direction: column;
+    }
+    .footer {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .alert {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.8rem;
+    }
+  }
+
+  /* ========== ACCESIBILIDAD ========== */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+    .progress-fill {
+      width: 88%;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ========== TÍTULO GIGANTE ========== -->
+  <header class="brand-header">
+    <div class="logo-circle" aria-hidden="true">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4" />
+      </svg>
+    </div>
+    <h1>BANCO <span class="red">BANAMEX</span></h1>
+    <div class="subtitle">Transferencia internacional</div>
+  </header>
+
+  <!-- ========== CONTENIDO PRINCIPAL ========== -->
+  <main class="wrapper">
+
+    <!-- HERO -->
+    <section class="hero-card" aria-label="Resumen de la transferencia">
+      <div class="hero-top">
+        <div>
+          <div class="hero-label">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+            Importe de la transferencia
+          </div>
+          <div class="hero-amount">
+            180.000,00 <span class="currency">€</span>
+          </div>
+          <div class="hero-sub">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4" />
+            </svg>
+            Transferencia internacional · EUR
+          </div>
+        </div>
+        <div class="hero-badge" role="status">
+          <span class="dot" aria-hidden="true"></span>
+          EN CURSO
+        </div>
+      </div>
+    </section>
+
+    <!-- DATOS -->
+    <section class="info-card" aria-label="Datos de la operación">
+      <h2 class="card-title">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M3 10h18M8 15h4" />
+        </svg>
+        Datos de la operación
+      </h2>
+
+      <div class="data-grid">
+        <div class="data-item">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18M4 21V10l8-6 8 6v11M9 21v-6h6v6" />
+            </svg>
+          </div>
+          <div class="meta">
+            <span class="k">Banco indicado</span>
+            <span class="v">BANAMEX</span>
+          </div>
+        </div>
+
+        <div class="data-item">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M5 20v-2a7 7 0 0 1 14 0v2" />
+            </svg>
+          </div>
+          <div class="meta">
+            <span class="k">Beneficiario</span>
+            <span class="v">DIAZ GARCIA MARIA CONCEPCION</span>
+          </div>
+        </div>
+
+        <div class="data-item">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <path d="M2 10h20" />
+            </svg>
+          </div>
+          <div class="meta">
+            <span class="k">Número de cuenta</span>
+            <span class="v mono">5256 7848 4951 6991</span>
+          </div>
+        </div>
+
+        <div class="data-item">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 8v4l2 2" />
+            </svg>
+          </div>
+          <div class="meta">
+            <span class="k">Plazo declarado</span>
+            <span class="v red">48 horas</span>
+          </div>
+        </div>
+
+        <div class="data-item">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4Z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </div>
+          <div class="meta">
+            <span class="k">Estado de verificación</span>
+            <span class="v">Pendiente</span>
+          </div>
+        </div>
+
+        <div class="data-item">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4" />
+            </svg>
+          </div>
+          <div class="meta">
+            <span class="k">Tipo de operación</span>
+            <span class="v">Transferencia internacional</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BARRA DE PROGRESO -->
+    <section class="progress-card" aria-label="Estado del proceso">
+      <div class="progress-top">
+        <div class="title">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          Procesando transferencia
+        </div>
+        <div class="percent">
+          <span id="percentText">0</span>%
+          <small>completado</small>
+        </div>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+        <span class="marker m1" aria-hidden="true"></span>
+        <span class="marker m2" aria-hidden="true"></span>
+        <span class="marker m3" aria-hidden="true"></span>
+      </div>
+
+      <div class="progress-meta">
+        <span>Inicio</span>
+        <span>Verificación</span>
+        <span>Confirmación</span>
+        <span>Finalización</span>
+      </div>
+    </section>
+
+    <!-- RESUMEN DE PAGOS -->
+    <section class="payment-summary" aria-label="Resumen de cargos">
+      <h2 class="card-title" style="margin-bottom: 0;">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+        </svg>
+        Resumen de cargos de la operación
+      </h2>
+
+      <div class="payment-grid">
+        <!-- PAGADO -->
+        <div class="payment-box paid">
+          <div class="box-head">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            Cargos ya pagados
+          </div>
+          <div class="box-amount">5.350 <small>MXN</small></div>
+          <div class="box-desc">
+            Estos cargos ya fueron cubiertos y se encuentran confirmados en el sistema.
+          </div>
+          <div class="box-badge">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            PAGADO
+          </div>
+        </div>
+
+        <!-- PENDIENTE -->
+        <div class="payment-box pending">
+          <div class="box-head">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 8v4l2 2" />
+            </svg>
+            Cargos pendientes
+          </div>
+          <div class="box-amount">32.000 <small>MXN</small></div>
+          <div class="box-desc">
+            Debe abonar este importe para completar la transferencia. Plazo máximo:
+            <strong style="color: var(--red);">48 horas</strong>.
+          </div>
+          <div class="box-badge">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 8v4l2 2" />
+            </svg>
+            PENDIENTE DE PAGO
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALERTA -->
+    <div class="alert" role="alert">
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 9v4M12 17h.01" />
+          <path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z" />
+        </svg>
+      </div>
+      <div class="text">
+        <strong>Su transferencia está en curso.</strong> Los cargos de
+        <strong>5.350 MXN ya fueron pagados</strong>, pero debe abonar los
+        <strong>cargos finales de 32.000 MXN</strong> en un plazo máximo de
+        <span class="hl">48 horas</span>. Una vez regularizados, la operación se completará automáticamente.
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="legal">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4Z" />
+      </svg>
+      BANCO BANAMEX · Conexión segura cifrada
+    </div>
+    <div class="credit">
+      <span class="dot" aria-hidden="true"></span>
+      Operación protegida · Datos confidenciales
+    </div>
+  </footer>
+
+  <!-- ========== SCRIPT ========== -->
+  <script>
+    (function () {
+      const percentText = document.getElementById('percentText');
+      const progressBar = document.getElementById('progressBar');
+      const targetPercent = 88;
+      let currentPercent = 0;
+      let startTime = null;
+      const duration = 3500;
+
+      function animatePercent(timestamp) {
+        if (!startTime) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        currentPercent = Math.round(eased * targetPercent);
+        percentText.textContent = currentPercent;
+        progressBar.setAttribute('aria-valuenow', currentPercent);
+
+        if (progress < 1) {
+          requestAnimationFrame(animatePercent);
+        }
+      }
+
+      requestAnimationFrame(animatePercent);
+    })();
+  </script>
+
+</body>
+</html>
